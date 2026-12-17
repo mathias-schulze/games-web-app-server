@@ -6,7 +6,7 @@ WORKDIR /home/gradle/src
 RUN --mount=type=secret,id=secret_properties,dst=/home/gradle/src/secret.properties
 RUN gradle build sonarqube -x check --no-daemon 
 
-FROM openjdk:11-jre-slim
+FROM openjdk:11.0.11-jre-slim
 
 EXPOSE 8080
 
