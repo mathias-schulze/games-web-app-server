@@ -4,7 +4,7 @@ FROM gradle:6.9-jdk11-alpine AS build
 COPY --chown=gradle:gradle . /home/gradle/src
 WORKDIR /home/gradle/src
 RUN --mount=type=secret,id=secret_properties,dst=/home/gradle/src/secret.properties
-RUN gradle build sonarqube -x check --no-daemon 
+RUN gradle build -x check --no-daemon 
 
 FROM eclipse-temurin:11-jre-jammy
 
